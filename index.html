@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find campus events and student clubs, and register your interest.">
+  <title>Campus Event and Club Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="#home">CampusHub</a>
+      <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#clubs">Clubs</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Find your place on campus</h1>
+          <p>A guide for students, especially new ones, to discover events, join clubs and meet people.</p>
+          <a class="btn" href="#events">Browse events</a>
+          <a class="btn btn-light" href="#register">Register now</a>
+        </div>
+        <img src="images/hero.svg" alt="Illustration of students gathered outside a campus building" width="480" height="300">
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <div class="container">
+        <h2>Upcoming events</h2>
+        <p>Search or filter the list, then open an event for details. These are sample events.</p>
+        <div class="toolbar">
+          <div>
+            <label for="search">Search events</label>
+            <input type="search" id="search" placeholder="e.g. coding">
+          </div>
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="tech" aria-pressed="false">Tech</button>
+            <button type="button" class="filter" data-filter="sports" aria-pressed="false">Sports</button>
+            <button type="button" class="filter" data-filter="arts" aria-pressed="false">Arts</button>
+            <button type="button" class="filter" data-filter="community" aria-pressed="false">Community</button>
+          </div>
+        </div>
+        <p id="result-count" role="status"></p>
+        <p>Saved events: <strong id="saved-count">0</strong></p>
+
+        <div class="grid">
+          <article class="card" data-category="tech" data-title="Beginner Coding Night" data-venue="Computer Lab 2" data-details="Build your first web page with help from senior students. Bring a laptop if you have one.">
+            <span class="tag">Tech</span>
+            <h3>Beginner Coding Night</h3>
+            <p><time datetime="2027-01-15">15 January 2027</time>, 5.00 pm</p>
+            <div class="card-actions">
+              <button type="button" class="btn details-btn">Details</button>
+              <button type="button" class="btn btn-light save-btn" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card" data-category="sports" data-title="Inter-Faculty Futsal" data-venue="Indoor Court" data-details="Teams of five plus two substitutes. Supporters are welcome.">
+            <span class="tag">Sports</span>
+            <h3>Inter-Faculty Futsal</h3>
+            <p><time datetime="2027-01-23">23 January 2027</time>, 9.00 am</p>
+            <div class="card-actions">
+              <button type="button" class="btn details-btn">Details</button>
+              <button type="button" class="btn btn-light save-btn" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card" data-category="arts" data-title="Open Mic Evening" data-venue="Student Centre" data-details="Sing, play, recite or just listen. Performance slots are five minutes each.">
+            <span class="tag">Arts</span>
+            <h3>Open Mic Evening</h3>
+            <p><time datetime="2027-02-05">5 February 2027</time>, 4.30 pm</p>
+            <div class="card-actions">
+              <button type="button" class="btn details-btn">Details</button>
+              <button type="button" class="btn btn-light save-btn" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card" data-category="community" data-title="Campus Clean-Up Day" data-venue="Main Entrance" data-details="Help keep the campus green. Gloves and bags are provided.">
+            <span class="tag">Community</span>
+            <h3>Campus Clean-Up Day</h3>
+            <p><time datetime="2027-02-13">13 February 2027</time>, 8.00 am</p>
+            <div class="card-actions">
+              <button type="button" class="btn details-btn">Details</button>
+              <button type="button" class="btn btn-light save-btn" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card" data-category="tech" data-title="Robotics Showcase" data-venue="Engineering Hall" data-details="See student-built robots and talk to the teams about how they made them.">
+            <span class="tag">Tech</span>
+            <h3>Robotics Showcase</h3>
+            <p><time datetime="2027-02-26">26 February 2027</time>, 10.00 am</p>
+            <div class="card-actions">
+              <button type="button" class="btn details-btn">Details</button>
+              <button type="button" class="btn btn-light save-btn" aria-pressed="false">Save</button>
+            </div>
+          </article>
+          <article class="card" data-category="arts" data-title="Photography Walk" data-venue="Library Steps" data-details="Practise composition around campus. A phone camera is enough.">
+            <span class="tag">Arts</span>
+            <h3>Photography Walk</h3>
+            <p><time datetime="2027-03-06">6 March 2027</time>, 3.00 pm</p>
+            <div class="card-actions">
+              <button type="button" class="btn details-btn">Details</button>
+              <button type="button" class="btn btn-light save-btn" aria-pressed="false">Save</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="clubs" class="section alt">
+      <div class="container">
+        <h2>Student clubs</h2>
+        <div class="grid">
+          <article class="card"><h3>Coding Club</h3><p>Weekly practice, small projects and hackathon teams.</p><p><strong>Meets:</strong> Wednesdays, 4 pm</p></article>
+          <article class="card"><h3>Sports Club</h3><p>Futsal, badminton and friendly matches for all levels.</p><p><strong>Meets:</strong> Saturdays, 8 am</p></article>
+          <article class="card"><h3>Arts Society</h3><p>Music, drama, photography and design.</p><p><strong>Meets:</strong> Fridays, 3 pm</p></article>
+          <article class="card"><h3>Green Volunteers</h3><p>Clean-ups, tree planting and recycling drives.</p><p><strong>Meets:</strong> First Sunday monthly</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2>Campus life gallery</h2>
+        <div class="grid">
+          <figure><img src="images/tech.svg" alt="Illustration of a laptop showing code" width="400" height="260"><figcaption>Coding sessions</figcaption></figure>
+          <figure><img src="images/sports.svg" alt="Illustration of a football on a green pitch" width="400" height="260"><figcaption>Sports days</figcaption></figure>
+          <figure><img src="images/arts.svg" alt="Illustration of a microphone on a stage" width="400" height="260"><figcaption>Open mic nights</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="section alt">
+      <div class="container narrow">
+        <h2>Register for an event</h2>
+        <p>This is a student demo. Nothing you enter is sent or stored.</p>
+        <form id="register-form" novalidate>
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+
+          <label for="event">Event</label>
+          <select id="event" name="event" aria-describedby="event-error">
+            <option value="">Choose an event</option>
+          </select>
+          <p class="error" id="event-error"></p>
+
+          <label for="seats">Number of seats (1 to 3)</label>
+          <input type="number" id="seats" name="seats" min="1" max="3" value="1" aria-describedby="seats-error">
+          <p class="error" id="seats-error"></p>
+
+          <button type="submit" class="btn">Submit registration</button>
+          <p id="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Who can join a club?</summary><p>Any registered student can join.</p></details>
+        <details><summary>Do events cost money?</summary><p>The sample events listed here are free.</p></details>
+        <details><summary>Can I join more than one club?</summary><p>Yes, as long as the meeting times suit you.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="event-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-meta"></p>
+    <p id="dialog-details"></p>
+    <button type="button" class="btn" id="dialog-register">Register for this event</button>
+    <button type="button" class="btn btn-light" id="dialog-close">Close</button>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      <p>Campus Event and Club Guide. Student project with sample content.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
