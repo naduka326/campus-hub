@@ -82,3 +82,27 @@ footer { background: var(--primary); color: #fff; text-align: center; padding: 1
   nav, .js nav { display: block; width: auto; }
   nav ul { display: flex; gap: 4px; }
 }
+
+/* ---------- Feedback 1: more visible search bar ---------- */
+.toolbar > div:first-child { flex: 1 1 100%; max-width: 560px; }
+label[for="search"] { font-size: 1.15rem; color: var(--primary); }
+#search {
+  min-height: 52px; font-size: 1.1rem; padding-left: 46px;
+  border: 3px solid var(--primary); border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23663001' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 16px center / 20px;
+}
+
+/* ---------- Feedback 2: better mobile menu ---------- */
+@media (max-width: 899px) {
+  .menu-btn { min-height: 44px; font-weight: 700; }
+  .menu-btn::before { content: "\2630" / ""; margin-right: 8px; }
+  .menu-btn[aria-expanded="true"]::before { content: "\2715" / ""; }
+  nav { max-height: calc(100vh - 80px); overflow-y: auto; }
+  nav ul { margin-top: 10px; }
+  nav li { border-top: 1px solid rgba(255, 255, 255, 0.25); }
+  nav a { padding: 12px 10px; font-size: 1.1rem; }
+}
+
+/* Event card images */
+.card-img { width: 100%; border-radius: 8px; margin-bottom: 12px; }

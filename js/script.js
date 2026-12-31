@@ -19,6 +19,19 @@ nav.addEventListener("click", function (e) {
   if (e.target.tagName === "A") setMenu(false);
 });
 
+// Close the menu with the Escape key
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && nav.classList.contains("open")) {
+    setMenu(false);
+    menuBtn.focus();
+  }
+});
+
+// Close the menu when tapping outside the header
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".site-header")) setMenu(false);
+});
+
 // ---------- Feature 1: search and category filter ----------
 const cards = document.querySelectorAll("#events .card");
 const filterButtons = document.querySelectorAll(".filter");
